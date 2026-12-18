@@ -160,10 +160,10 @@ nav .links{width:100%}
         <h3>BriefPal: AI client intelligence for freelancers</h3>
         <p style="margin-top:12px">Log calls, emails, meetings and voice memos with clients, then walk into every meeting with an AI briefing: context, talking points, red flags and the commitments you made last time. Available as a web app, a Chrome side panel for Gmail, Calendar and LinkedIn, and a Telegram bot.</p>
         <ul class="pts" style="padding-left:20px">
-          <li>Retrieval-augmented briefings: every interaction is embedded locally with bge-small (ONNX, 384 dimensions) and stored in pgvector; briefings retrieve the most relevant history by cosine similarity, falling back to recent interactions if vector search fails.</li>
+          <li>Retrieval-augmented briefings: a background sweeper embeds every interaction locally with bge-small (ONNX, 384 dimensions) into pgvector, and briefings draw on the history closest in meaning to the meeting plus the latest contact. On an offline eval, relevant history reaching the top 5 rose from 30% with recency alone to 95%.</li>
           <li>A tool-calling agent answers questions about clients, overdue commitments and upcoming meetings, and is instructed to use only what its tools return.</li>
           <li>Voice memos transcribed with Whisper, then structured into meeting notes, client details and extracted commitments.</li>
-          <li>Per-task token usage recorded in the database, end-to-end tracing with Pydantic Logfire, and briefing caching to cut repeat LLM calls.</li>
+          <li>Briefings validated against a schema with one repair round, Groq-to-OpenAI failover, per-task token usage in the database, and tracing with Pydantic Logfire.</li>
         </ul>
         <ul class="chips"><li>FastAPI</li><li>pgvector</li><li>fastembed</li><li>OpenAI</li><li>Groq</li><li>Whisper</li><li>Logfire</li><li>htmx</li><li>Chrome extension</li></ul>
         <div class="go" style="display:flex;gap:18px;margin-top:16px;font-weight:600"><a href="https://briefpal.biz" style="min-height:44px;display:inline-flex;align-items:center">Visit briefpal.biz</a></div>
@@ -173,9 +173,9 @@ nav .links{width:100%}
         <ol class="flow">
           <li><b>Capture</b><span>Notes, emails and voice memos; audio goes through Whisper</span></li>
           <li><b>Embed locally</b><span>bge-small turns each interaction into a vector, with no API cost</span></li>
-          <li><b>Retrieve</b><span>pgvector finds the history most relevant to the upcoming meeting</span></li>
+          <li><b>Retrieve</b><span>pgvector finds the history closest in meaning, plus the latest contact</span></li>
           <li><b>Generate</b><span>The LLM writes the briefing from retrieved history and open commitments</span></li>
-          <li><b>Observe and cache</b><span>Tokens logged per task, traces in Logfire, repeat briefings served from cache</span></li>
+          <li><b>Validate and observe</b><span>Schema check with a repair round; tokens logged per task, traces in Logfire</span></li>
         </ol>
       </div>
     </article>
