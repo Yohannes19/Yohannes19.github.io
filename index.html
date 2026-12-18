@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yohannes Mulaw portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of a backend engineer moving into AI engineering. Visitors read selected projects as short case studies, work experience, a research publication, skills and contact links. It looks like a survey map, with contour lines and a magenta route marking places along a career.">
+<meta name="description" content="Yohannes Abrha Mulaw: backend engineer building production LLM features with Python and FastAPI. Stuttgart, Germany.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sea:light-dark(#bfe3ee,#123341);--land:light-dark(#fbfbf2,#0d1c24);--panel:light-dark(#ffffff,#132a35);
+--ink:light-dark(#13242e,#e4eef2);--soft:light-dark(#4b5e69,#9fb4be);--line:light-dark(#d9dccb,#22404d);
+--topo:light-dark(#a8551b,#c98a52);--route:light-dark(#d6127e,#ff5aa8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--land);color:var(--ink);font:17px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration-color:var(--route);text-underline-offset:3px}
+a:hover{color:var(--route)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--route);outline-offset:3px;border-radius:4px}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:800}
+h1{font-size:clamp(36px,5vw,52px)}
+h2{font-size:clamp(30px,3.6vw,42px);margin-bottom:28px}
+h3{font-size:23px;line-height:1.2}
+p{margin:0 0 14px;max-width:68ch}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--sea)}
+
+nav{position:sticky;top:0;z-index:5;background:var(--land);border-bottom:1px solid var(--line);
+padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav b{font-weight:800;margin-right:auto}
+nav .links{display:flex;gap:18px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;font-weight:600;padding:10px 0}
+
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(80vh,720px);border-bottom:1px solid var(--line)}
+.legend{padding:clamp(28px,5vw,72px) max(4vw,16px) clamp(28px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:18px;background:var(--panel);border-right:1px solid var(--line)}
+.role{font-size:20px;font-weight:600;color:var(--route);margin:0}
+.lede{font-size:18px;color:var(--ink)}
+.meta{color:var(--soft);font-size:15px;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--land)}
+.btn.main:hover{background:var(--route);border-color:var(--route);color:#fff}
+.map{position:relative;background:var(--sea);min-height:380px}
+.map svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map small{position:absolute;right:14px;bottom:10px;font-size:13px;color:var(--soft)}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.facts div{padding:22px max(2vw,16px);border-right:1px solid var(--line)}
+.facts div:last-child{border-right:0}
+.facts strong{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:800;line-height:1}
+.facts span{color:var(--soft);font-size:15px}
+
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(22px,3.5vw,44px);margin-bottom:28px}
+.tag{display:inline-block;font-size:14px;font-weight:600;color:var(--route);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.chips li{font-size:14px;padding:4px 10px;border:1px solid var(--line);border-radius:99px;background:var(--land)}
+.flow{list-style:none;margin:0;padding:0;counter-reset:s}
+.flow li{position:relative;padding:0 0 20px 40px}
+.flow li::before{content:"";position:absolute;left:9px;top:6px;width:14px;height:14px;border-radius:50%;border:3px solid var(--route);background:var(--panel)}
+.flow li::after{content:"";position:absolute;left:15px;top:24px;bottom:2px;border-left:2px dashed var(--topo)}
+.flow li:last-child::after{display:none}
+.lead .pts li{margin-bottom:6px}
+.flow b{display:block}
+.flow span{color:var(--soft);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column}
+.card ul.pts{padding-left:20px;margin:0 0 6px}
+.card ul.pts li{margin-bottom:6px}
+.card .go{margin-top:auto;padding-top:14px;display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+.card .go a{min-height:44px;display:inline-flex;align-items:center}
+
+.jobs{display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:clamp(16px,3vw,48px);padding:28px 0;border-top:1px solid var(--topo)}
+.job:last-child{border-bottom:1px solid var(--topo)}
+.when{color:var(--soft);font-size:15px}
+.job h3 span{color:var(--route)}
+.job ul{margin:10px 0 0;padding-left:20px}
+.job li{margin-bottom:6px}
+
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.skills h3{font-size:18px;margin-bottom:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.paper{border-left:4px solid var(--route);padding-left:20px}
+.contact{background:var(--ink);color:var(--land)}
+.contact a{color:var(--land)}
+.contact a:hover{color:var(--route)}
+.contact .row{display:flex;gap:28px;flex-wrap:wrap;font-size:19px;font-weight:600;margin-top:8px}
+.contact .row a{min-height:44px;display:inline-flex;align-items:center}
+footer{font-size:14px;color:var(--soft);padding:18px max(5vw,16px);background:var(--land)}
+
+@media(max-width:900px){
+.hero{grid-template-columns:minmax(0,1fr)}
+.legend{border-right:0;border-bottom:1px solid var(--line)}
+.lead,.cards,.two{grid-template-columns:minmax(0,1fr)}
+.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.facts div:nth-child(2){border-right:0}
+.facts div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media(max-width:600px){
+.job{grid-template-columns:minmax(0,1fr);gap:4px}
+.skills{grid-template-columns:minmax(0,1fr)}
+nav .links{width:100%}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <b>Yohannes Mulaw</b>
+    <div class="links">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="legend">
+    <h1>Yohannes Abrha Mulaw</h1>
+    <p class="role">Backend and AI engineer</p>
+    <p class="lede">I build the production systems that LLM features run on: retrieval pipelines, tool-calling agents, typed APIs, validation and observability, with a human in the loop where a model's output can change real things. Six years in payments, core banking and partner integrations, now applying that discipline to AI products.</p>
+    <p class="meta">Stuttgart, Germany · Backend Engineer at Straiv · MSc Geospatial Technologies, Münster</p>
+    <div class="cta">
+      <a class="btn main" href="#work">See selected work</a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="map" id="map" role="img" aria-label="Contour map with a route through Mekelle, Addis Ababa, Münster and Stuttgart, the places of study and work in this career.">
+    <svg id="topo" aria-hidden="true"></svg>
+    <small>Route not to scale</small>
+  </div>
+</header>
+
+<section class="facts" aria-label="At a glance">
+  <div><strong>6 yrs</strong><span>backend engineering in production</span></div>
+  <div><strong>3,400+</strong><span>hotels on the Straiv platform I integrate</span></div>
+  <div><strong>40%</strong><span>faster API responses after moving to async queues</span></div>
+  <div><strong>ACM REP '25</strong><span>first-author paper on OCR map assessment</span></div>
+</section>
+
+<section class="band alt" id="work">
+  <div class="wrap">
+    <h2>Selected work</h2>
+
+    <article class="lead">
+      <div>
+        <span class="tag">Live product · RAG and agents</span>
+        <h3>BriefPal: AI client intelligence for freelancers</h3>
+        <p style="margin-top:12px">Log calls, emails, meetings and voice memos with clients, then walk into every meeting with an AI briefing: context, talking points, red flags and the commitments you made last time. Available as a web app, a Chrome side panel for Gmail, Calendar and LinkedIn, and a Telegram bot.</p>
+        <ul class="pts" style="padding-left:20px">
+          <li>Retrieval-augmented briefings: every interaction is embedded locally with bge-small (ONNX, 384 dimensions) and stored in pgvector; briefings retrieve the most relevant history by cosine similarity, falling back to recent interactions if vector search fails.</li>
+          <li>A tool-calling agent answers questions about clients, overdue commitments and upcoming meetings, and is instructed to use only what its tools return.</li>
+          <li>Voice memos transcribed with Whisper, then structured into meeting notes, client details and extracted commitments.</li>
+          <li>Per-task token usage recorded in the database, end-to-end tracing with Pydantic Logfire, and briefing caching to cut repeat LLM calls.</li>
+        </ul>
+        <ul class="chips"><li>FastAPI</li><li>pgvector</li><li>fastembed</li><li>OpenAI</li><li>Groq</li><li>Whisper</li><li>Logfire</li><li>htmx</li><li>Chrome extension</li></ul>
+        <div class="go" style="display:flex;gap:18px;margin-top:16px;font-weight:600"><a href="https://briefpal.biz" style="min-height:44px;display:inline-flex;align-items:center">Visit briefpal.biz</a></div>
+      </div>
+      <div>
+        <h3 style="font-size:19px;margin-bottom:18px">How a briefing is built</h3>
+        <ol class="flow">
+          <li><b>Capture</b><span>Notes, emails and voice memos; audio goes through Whisper</span></li>
+          <li><b>Embed locally</b><span>bge-small turns each interaction into a vector, with no API cost</span></li>
+          <li><b>Retrieve</b><span>pgvector finds the history most relevant to the upcoming meeting</span></li>
+          <li><b>Generate</b><span>The LLM writes the briefing from retrieved history and open commitments</span></li>
+          <li><b>Observe and cache</b><span>Tokens logged per task, traces in Logfire, repeat briefings served from cache</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <article class="lead">
+      <div>
+        <span class="tag">LLM features with guardrails</span>
+        <h3>QRLive: dynamic QR codes with AI-assisted routing</h3>
+        <p style="margin-top:12px">A FastAPI platform for dynamic QR codes with real-time analytics, conditional routing and a visual journey builder. On top of it sits an AI layer that turns scan data into routing proposals, insights and customer journeys, designed so the model can suggest but never act alone.</p>
+        <ul class="pts" style="padding-left:20px">
+          <li>Gemini outputs are constrained by a JSON response schema, parsed with Pydantic, then checked by domain validators that reject anything not grounded in the observed scan data.</li>
+          <li>Every proposal is stored with its input facts and raw model response, so each decision can be audited and replayed.</li>
+          <li>Content discovery fetches user-supplied URLs behind SSRF protection that pins the resolved IP and re-checks every redirect hop.</li>
+          <li>Redis on the redirect hot path, a transactional outbox for scan events, Alembic migrations, Docker, and CI running pytest and Playwright against real Postgres and Redis.</li>
+        </ul>
+        <ul class="chips"><li>Python</li><li>FastAPI</li><li>Gemini API</li><li>Pydantic</li><li>PostgreSQL</li><li>Redis</li><li>Docker</li><li>GitHub Actions</li></ul>
+      </div>
+      <div>
+        <h3 style="font-size:19px;margin-bottom:18px">How a model proposal reaches production</h3>
+        <ol class="flow">
+          <li><b>Aggregate facts</b><span>Scan counts, devices, countries and hours, computed from the database</span></li>
+          <li><b>Schema-constrained generation</b><span>Gemini returns JSON that must match a fixed response schema</span></li>
+          <li><b>Validate and ground</b><span>Pydantic plus rules: supported types only, valid configs, no countries or devices absent from the data</span></li>
+          <li><b>Store as draft</b><span>Status, validation errors, facts and raw response saved for audit</span></li>
+          <li><b>Human approval</b><span>The owner reviews and approves; only then does the rule go live</span></li>
+        </ol>
+      </div>
+    </article>
+
+    <div class="cards">
+      <article class="card">
+        <span class="tag">Research · Computer vision</span>
+        <h3>Map reproducibility assessment with OCR</h3>
+        <p style="margin-top:12px">The tool behind my ACM REP '25 paper. It extracts text from an original and a reproduced map, then scores how faithfully the reproduction matches.</p>
+        <ul class="pts">
+          <li>PaddleOCR text extraction with multi-language support</li>
+          <li>Fuzzy text similarity plus bounding-box overlap and distance scoring</li>
+          <li>Annotated images and an interactive results table linked to the map</li>
+        </ul>
+        <ul class="chips"><li>PaddleOCR</li><li>OpenCV</li><li>Flask</li><li>React</li></ul>
+        <div class="go">
+          <a href="https://github.com/Yohannes19/Map-text-extraction-OCR">Code on GitHub</a>
+          <a href="https://doi.org/10.1145/3736731.3746135">Read the paper</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">Live product · Local-first AI</span>
+        <h3>personalOS</h3>
+        <p style="margin-top:12px">An installable app for money, training and daily habits that keeps data on the device and works offline. Its Brain answers questions across every module, on the phone by default, with Gemini only when the user opts in.</p>
+        <ul class="pts">
+          <li>Privacy by default: on-device answers first, cloud AI strictly opt-in</li>
+          <li>Offline PWA with push reminders and optional account sync</li>
+          <li>Unit tests plus Playwright tests against the production build</li>
+        </ul>
+        <ul class="chips"><li>TypeScript</li><li>PWA</li><li>Gemini API</li><li>Cloudflare Pages</li><li>Playwright</li></ul>
+        <div class="go">
+          <a href="https://personalos-2v9.pages.dev">Open the live app</a>
+          <a href="https://github.com/Yohannes19/i-mate">Code on GitHub</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <span class="tag">Performance · Concurrency</span>
+        <h3>GurshaPlus reservation API</h3>
+        <p style="margin-top:12px">A high-concurrency reservation API built with FastAPI, PostgreSQL and asyncio, sustaining more than 500 requests per second.</p>
+        <ul class="pts">
+          <li>Fully type-safe request and response validation with Pydantic</li>
+          <li>Generated OpenAPI documentation for every endpoint</li>
+        </ul>
+        <ul class="chips"><li>FastAPI</li><li>asyncio</li><li>PostgreSQL</li><li>Pydantic</li></ul>
+      </article>
+
+      <article class="card">
+        <span class="tag">In progress · Fine-tuning</span>
+        <h3>Yene: a small Amharic domain model</h3>
+        <p style="margin-top:12px">A pipeline to fine-tune Gemma 1B on Amharic questions about farming, health and small business, served from Hugging Face. A router sends weak answers to Claude as a fallback, and every fallback becomes a new training example.</p>
+        <ul class="pts">
+          <li>Model-first routing with a hosted LLM fallback to keep costs low</li>
+          <li>Handles cold starts gracefully by falling back for that turn</li>
+        </ul>
+        <ul class="chips"><li>Gemma</li><li>Hugging Face</li><li>Fine-tuning</li><li>Claude API</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience">
+  <div class="wrap">
+    <h2>Experience</h2>
+    <div class="jobs" id="jobs"></div>
+  </div>
+</section>
+
+<section class="band alt" id="research">
+  <div class="wrap two">
+    <div>
+      <h2>Research</h2>
+      <div class="paper">
+        <h3>Toward a Systematic Assessment of Map Reproduction Success Using OCR</h3>
+        <p style="margin-top:12px">Y. A. Mulaw, E. Koukouraki, C. Kray. ACM Conference on Reproducibility and Replicability (ACM REP '25), pp. 245–247. First author.</p>
+        <p><a href="https://doi.org/10.1145/3736731.3746135">doi.org/10.1145/3736731.3746135</a></p>
+      </div>
+    </div>
+    <div>
+      <h2>Education</h2>
+      <div class="paper">
+        <h3>MSc, Geospatial Technologies</h3>
+        <p style="margin-top:6px">University of Münster, Germany · 2022–2024</p>
+      </div>
+      <div class="paper" style="margin-top:22px">
+        <h3>BSc, Information Technology Engineering</h3>
+        <p style="margin-top:6px">Mekelle Institute of Technology, Ethiopia · 2013–2018</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills" id="skillgrid"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p>I'm open to AI engineering and backend roles in Germany and remote. The fastest way to reach me is email.</p>
+    <div class="row">
+      <a href="mailto:yohannesgehan@gmail.com">yohannesgehan@gmail.com</a>
+      <a href="https://www.linkedin.com/in/joeabrha">LinkedIn</a>
+      <a href="https://github.com/Yohannes19">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Yohannes Abrha Mulaw · Stuttgart, Germany</footer>
+
+<script>
+{
+const jobs=[
+ {t:"Backend Engineer, Integrations",c:"Straiv",w:"Jun 2024 – present",p:"Stuttgart, Germany",d:"Digital guest journey platform used by 3,400+ hotels in 30 countries.",b:[
+  "Designed and built the integration middleware connecting internal microservices to property management systems, payment providers and smart-lock IoT APIs; it is now the standard entry point for partner onboarding.",
+  "Cut API response times by 40% under heavy transaction load by moving synchronous transaction processing to asynchronous task queues.",
+  "Secured financial transaction endpoints with OAuth2 and JWT to meet industry security and compliance requirements.",
+  "Primary technical contact for external partners: define OpenAPI contracts and resolve integration issues with partner engineering teams."]},
+ {t:"Backend Developer (part-time)",c:"Innovalytix",w:"Sep 2024 – May 2025",p:"Remote, United States",d:"",b:[
+  "Built high-throughput REST APIs with Django REST Framework for real-time business intelligence dashboards.",
+  "Built an OAuth2-secured file-tracking system on Microsoft SharePoint for enterprise document management.",
+  "Helped migrate a monolith to a modular, service-oriented architecture."]},
+ {t:"Software Developer",c:"Lion International Bank",w:"Feb 2019 – 2022",p:"Addis Ababa, Ethiopia",d:"",b:[
+  "Built and maintained core banking modules processing thousands of high-value transactions daily at 99.9% uptime.",
+  "Made report generation 60% faster by optimizing complex PostgreSQL and Oracle SQL queries.",
+  "Designed and shipped internal Flask apps for network monitoring and HR management, adopted bank-wide."]}
+];
+document.getElementById("jobs").innerHTML=jobs.map(j=>`<div class="job"><div><div class="when">${j.w}</div><div class="when">${j.p}</div></div><div><h3>${j.t} <span>· ${j.c}</span></h3>${j.d?`<p style="margin:6px 0 0;color:var(--soft)">${j.d}</p>`:""}<ul>${j.b.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`).join("");
+
+const skills=[
+ ["AI and LLM engineering",["RAG","pgvector","Embeddings","Tool calling and agents","Structured outputs","Whisper","OpenAI API","Gemini API","Claude API","Groq","Logfire observability","Hugging Face","PaddleOCR","OpenCV"]],
+ ["Languages",["Python","Ruby","JavaScript","TypeScript","SQL"]],
+ ["Frameworks",["FastAPI","Django","Django REST Framework","Flask","Ruby on Rails","Node.js","asyncio"]],
+ ["Architecture and security",["Microservices","Event-driven design","Async task queues","Webhooks","OpenAPI","OAuth2","JWT"]],
+ ["Data",["PostgreSQL","Redis","MySQL","Oracle","MongoDB"]],
+ ["Cloud and delivery",["AWS","Docker","GitHub Actions","Linux","Playwright","pytest"]]
+];
+document.getElementById("skillgrid").innerHTML=skills.map(([h,l])=>`<div><h3>${h}</h3><ul class="chips" style="margin:0">${l.map(x=>`<li>${x}</li>`).join("")}</ul></div>`).join("");
+
+const svg=document.getElementById("topo"),NS="http://www.w3.org/2000/svg";
+const stops=[
+ {n:"Mekelle",s:"BSc · 2013–2018",x:.80,y:.80},
+ {n:"Addis Ababa",s:"Lion International Bank · 2019–2022",x:.60,y:.60},
+ {n:"Münster",s:"MSc Geospatial Technologies · 2022–2024",x:.26,y:.24},
+ {n:"Stuttgart",s:"Straiv · 2024–today",x:.40,y:.44}
+];
+const peaks=[[.22,.62,.30,1],[.70,.30,.26,2.3],[.55,.85,.18,4.1],[.08,.15,.16,5.7],[.95,.62,.2,3.2]];
+function ring(cx,cy,r,s){
+  const pts=[];for(let i=0;i<48;i++){const a=i/48*Math.PI*2,k=1+.16*Math.sin(3*a+s)+.09*Math.sin(5*a+2*s)+.05*Math.cos(7*a+s*3);pts.push([cx+Math.cos(a)*r*k,cy+Math.sin(a)*r*k*.8])}
+  let d="";for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];d+=(i?"Q":"M"+((pts[pts.length-1][0]+p[0])/2).toFixed(1)+" "+((pts[pts.length-1][1]+p[1])/2).toFixed(1)+"Q")+p[0].toFixed(1)+" "+p[1].toFixed(1)+" "+m[0].toFixed(1)+" "+m[1].toFixed(1)}
+  return d+"Z";
+}
+function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.textContent="";
+  const S=Math.min(W,H*1.4);
+  svg.append(el("path",{d:ring(W*.55,H*.52,S*.62,.7),fill:"var(--land)",stroke:"var(--topo)","stroke-width":1.6}));
+  for(const[px,py,pr,s]of peaks){for(let i=7;i>=1;i--){svg.append(el("path",{d:ring(W*px,H*py,S*pr*i/7,s+i*.15),fill:"none",stroke:"var(--topo)","stroke-width":i%3?0.8:1.5,opacity:i%3?.45:.8}))}}
+  const P=stops.map(p=>[p.x*W,p.y*H]);
+  let d=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],mx=(a[0]+b[0])/2+(b[1]-a[1])*.25,my=(a[1]+b[1])/2-(b[0]-a[0])*.25;d+=` Q${mx} ${my} ${b[0]} ${b[1]}`}
+  svg.append(el("path",{d,fill:"none",stroke:"var(--route)","stroke-width":3.5,"stroke-dasharray":"10 7","stroke-linecap":"round"}));
+  const fs=W<520?13:15;
+  stops.forEach((p,i)=>{
+    const[x,y]=P[i],last=i===stops.length-1,right=p.x<.5;
+    svg.append(el("circle",{cx:x,cy:y,r:last?11:7,fill:last?"var(--route)":"var(--panel)",stroke:"var(--route)","stroke-width":3.5}));
+    if(last)svg.append(el("circle",{cx:x,cy:y,r:18,fill:"none",stroke:"var(--route)","stroke-width":1.5,opacity:.6}));
+    const tx=right?x+20:x-20,anchor=right?"start":"end";
+    const t1=el("text",{x:tx,y:y-2,"text-anchor":anchor,fill:"var(--ink)","font-weight":800,"font-size":fs+5,"paint-order":"stroke",stroke:"var(--land)","stroke-width":5});t1.textContent=p.n;
+    const t2=el("text",{x:tx,y:y+fs+4,"text-anchor":anchor,fill:"var(--ink)","font-size":fs,"paint-order":"stroke",stroke:"var(--land)","stroke-width":5});t2.textContent=p.s;
+    svg.append(t1,t2);
+  });
+}
+const mapObserver=new ResizeObserver(draw);mapObserver.observe(svg);
+}
+</script>
+</body>
+</html>
